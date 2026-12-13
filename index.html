@@ -1,0 +1,1275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Detailed interactive Class 12 CBSE Physics syllabus completion checklist — 14 chapters, topic by topic.">
+<link rel="icon" href="data:,">
+<title>Class 12 CBSE Physics Syllabus Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05080a; --bg2:#081014; --card:rgba(13,22,26,.78); --card2:rgba(17,29,34,.9);
+  --line:rgba(148,210,199,.16); --line2:rgba(148,210,199,.32);
+  --ink:#eef7f3; --muted:#a7bcb4; --faint:#7d938a;
+  --teal:#2ee6b8; --teal2:#19b8d6; --violet:#9b7bff; --gold:#ffc94d; --rose:#ff7a9c;
+  --radius:20px; --dock-h:58px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.5; overflow-x:hidden;
+  padding-bottom:calc(var(--dock-h) + 34px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+}
+::selection{background:rgba(46,230,184,.35)}
+a{color:var(--teal)}
+button,input{font:inherit}
+button{min-height:40px;cursor:pointer}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:8px}
+
+/* ---------- vgpu / motion-bits backdrop ---------- */
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.85}
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aurora::before,.aurora::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+.aurora::before{width:62vw;height:62vw;min-width:420px;min-height:420px;left:-18vw;top:-26vw;
+  background:radial-gradient(circle at 35% 35%,rgba(46,230,184,.55),rgba(25,184,214,.18) 55%,transparent 72%);
+  animation:drift1 22s ease-in-out infinite alternate}
+.aurora::after{width:56vw;height:56vw;min-width:380px;min-height:380px;right:-16vw;top:8vh;
+  background:radial-gradient(circle at 60% 40%,rgba(155,123,255,.5),rgba(255,201,77,.14) 58%,transparent 74%);
+  animation:drift2 26s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(9vw,7vh) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-8vw,10vh) scale(1.08)}}
+.grid-overlay{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(148,210,199,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(148,210,199,.045) 1px,transparent 1px);
+  background-size:54px 54px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 62% at 50% 0%,#000 30%,transparent 78%);
+          mask-image:radial-gradient(ellipse 90% 62% at 50% 0%,#000 30%,transparent 78%)}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:26px 18px 10px}
+
+/* ---------- hero ---------- */
+.hero{padding:22px 4px 8px}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin:0 0 12px}
+h1{font-family:"Sora",sans-serif;font-size:clamp(2rem,5.6vw,3.55rem);line-height:1.06;font-weight:800;margin:0 0 14px;letter-spacing:-.02em;max-width:16ch}
+h1 .grad{background:linear-gradient(92deg,var(--teal),var(--teal2) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);font-size:1.02rem;max-width:68ch;margin:0 0 8px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;color:var(--muted);font-size:.9rem}
+.legend b{color:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:"JetBrains Mono",monospace;font-size:.68rem;font-weight:700;letter-spacing:.06em;
+  padding:2px 8px;border-radius:999px;vertical-align:2px;white-space:nowrap}
+.tag.e{color:#06251c;background:var(--teal)}
+.tag.s{color:var(--gold);border:1px solid rgba(255,201,77,.55);background:rgba(255,201,77,.08)}
+
+/* ---------- dashboard ---------- */
+.dash{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;backdrop-filter:blur(14px);position:relative;overflow:hidden}
+.dash::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(520px circle at var(--mx,18%) var(--my,0%),rgba(46,230,184,.13),transparent 62%)}
+.dash-top{display:flex;gap:26px;align-items:center;flex-wrap:wrap;position:relative}
+.ringbox{position:relative;width:148px;height:148px;flex:0 0 auto}
+.ringbox svg{transform:rotate(-90deg);width:100%;height:100%;display:block}
+.ring-bg{fill:none;stroke:rgba(148,210,199,.16);stroke-width:11}
+.ring-fg{fill:none;stroke:url(#ringGrad);stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.22,1,.36,1)}
+.ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-label .pct{font-family:"Sora",sans-serif;font-size:2.15rem;font-weight:800;line-height:1}
+.ring-label .cap{font-size:.72rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:5px}
+.stats{flex:1 1 420px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:rgba(5,10,12,.5);border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+.stat .num{font-family:"JetBrains Mono",monospace;font-size:1.28rem;font-weight:700;line-height:1.15}
+.stat .lbl{color:var(--muted);font-size:.8rem;margin-top:4px}
+.bar-track{margin-top:20px;height:14px;border-radius:999px;background:rgba(148,210,199,.13);overflow:hidden;position:relative}
+.bar-fill{height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg,var(--teal),var(--teal2),var(--violet));
+  box-shadow:0 0 18px rgba(46,230,184,.55);transition:width .7s cubic-bezier(.22,1,.36,1)}
+.bar-note{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.87rem;margin-top:9px}
+.bar-note strong{color:var(--ink)}
+
+/* ---------- toolbar ---------- */
+.toolbar{position:sticky;top:10px;z-index:20;margin-top:18px;background:rgba(7,14,17,.88);
+  border:1px solid var(--line);border-radius:16px;padding:12px;backdrop-filter:blur(16px)}
+.toolbar-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 220px;display:flex;align-items:center;gap:9px;background:rgba(5,10,12,.65);
+  border:1px solid var(--line);border-radius:12px;padding:0 13px;min-height:44px}
+.search svg{flex:0 0 auto;opacity:.7}
+.search input{flex:1;min-width:0;background:none;border:0;color:var(--ink);min-height:42px;outline:none}
+.search input::placeholder{color:var(--faint)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{background:rgba(148,210,199,.07);color:var(--muted);border:1px solid var(--line);
+  border-radius:999px;padding:8px 15px;font-weight:700;font-size:.88rem;transition:all .2s}
+.seg button:hover,.btn:hover{color:var(--ink);border-color:var(--line2)}
+.seg button[aria-pressed="true"]{background:var(--teal);color:#06251c;border-color:var(--teal)}
+.btn.danger{color:var(--rose);border-color:rgba(255,122,156,.4)}
+.btn.danger:hover{background:rgba(255,122,156,.12);color:#ffb3c6}
+.toolbar-row + .toolbar-row{margin-top:10px}
+.save-note{color:var(--faint);font-size:.83rem;margin:10px 2px 0}
+.save-note strong{color:var(--muted)}
+
+/* ---------- chapters ---------- */
+.chapter{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  backdrop-filter:blur(12px);overflow:hidden;position:relative;scroll-margin-top:128px}
+.chapter::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(560px circle at var(--mx,50%) var(--my,0%),hsla(var(--hue,165),90%,62%,.12),transparent 62%)}
+.chapter:hover::before{opacity:1}
+.chapter.done{border-color:rgba(46,230,184,.55)}
+.ch-head{position:relative;padding:20px 22px 16px}
+.ch-head-main{display:flex;gap:16px;align-items:flex-start}
+.ch-num{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.95rem;color:#06251c;
+  background:linear-gradient(140deg,hsl(var(--hue,165),88%,62%),hsl(calc(var(--hue,165) + 42),85%,58%));
+  width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+  box-shadow:0 6px 22px hsla(var(--hue,165),90%,55%,.35)}
+.ch-titlebox{flex:1;min-width:0}
+.ch-titlebox h2{font-family:"Sora",sans-serif;font-size:clamp(1.25rem,3vw,1.6rem);margin:2px 0 5px;line-height:1.2;letter-spacing:-.01em}
+.ch-focus{color:var(--muted);font-size:.93rem;margin:0;max-width:72ch}
+.ch-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.74rem;font-weight:700;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:rgba(5,10,12,.45)}
+.pill b{color:var(--ink)}
+.pill.count{color:var(--teal);border-color:rgba(46,230,184,.45)}
+.ch-actions{display:flex;gap:7px;flex-wrap:wrap;flex:0 0 auto}
+.mini-btn{background:rgba(148,210,199,.07);color:var(--muted);border:1px solid var(--line);border-radius:999px;
+  padding:7px 13px;font-size:.82rem;font-weight:700;min-height:38px;transition:all .2s}
+.mini-btn:hover{color:var(--ink);border-color:var(--line2)}
+.ch-bar{height:8px;border-radius:999px;background:rgba(148,210,199,.13);overflow:hidden;margin-top:16px}
+.ch-bar-fill{height:100%;width:0%;border-radius:999px;transition:width .6s cubic-bezier(.22,1,.36,1);
+  background:linear-gradient(90deg,hsl(var(--hue,165),88%,58%),hsl(calc(var(--hue,165) + 42),85%,60%))}
+.ch-body{position:relative;padding:4px 22px 20px}
+.chapter.collapsed .ch-body{display:none}
+.group{margin-top:18px}
+.group h3{font-family:"Sora",sans-serif;font-size:.98rem;margin:0 0 4px;color:var(--ink);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.group h3 .g-count{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--faint);font-weight:700}
+.items{list-style:none;margin:6px 0 0;padding:0}
+.item label{display:flex;gap:12px;align-items:flex-start;padding:9px 10px;border-radius:11px;cursor:pointer;min-height:44px;transition:background .18s}
+.item label:hover{background:rgba(148,210,199,.06)}
+.item input[type="checkbox"]{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:23px;height:23px;margin-top:1px;
+  border:2px solid rgba(148,210,199,.5);border-radius:7px;background:rgba(5,10,12,.55);cursor:pointer;position:relative;transition:all .18s}
+.item input[type="checkbox"]:hover{border-color:var(--teal)}
+.item input[type="checkbox"]:checked{background:var(--teal);border-color:var(--teal);box-shadow:0 0 12px rgba(46,230,184,.5)}
+.item input[type="checkbox"]:checked::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:12px;
+  border:solid #06251c;border-width:0 3px 3px 0;transform:rotate(43deg)}
+.item .txt{flex:1;min-width:0;overflow-wrap:anywhere;color:#d9e8e1;font-size:.96rem}
+.item.done .txt{color:var(--faint);text-decoration:line-through;text-decoration-color:rgba(46,230,184,.65);text-decoration-thickness:1.5px}
+.item .tag{margin-top:3px;flex:0 0 auto}
+.empty{display:none;margin-top:22px;text-align:center;color:var(--muted);border:1px dashed var(--line2);
+  border-radius:var(--radius);padding:38px 20px;background:rgba(8,16,20,.6)}
+.empty.show{display:block}
+footer{color:var(--faint);font-size:.86rem;text-align:center;padding:30px 12px 6px;max-width:72ch;margin:0 auto}
+
+/* ---------- dock ---------- */
+.dock{position:fixed;left:50%;transform:translateX(-50%);z-index:30;
+  bottom:calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  width:min(740px,calc(100vw - 16px));display:flex;gap:2px;padding:7px;
+  background:rgba(7,14,17,.9);border:1px solid var(--line2);border-radius:18px;backdrop-filter:blur(18px);
+  box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.dock button{flex:1;min-width:0;min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--muted);
+  font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.86rem;position:relative;transition:all .2s;padding:4px 0}
+.dock button:hover{color:var(--ink);background:rgba(148,210,199,.1)}
+.dock button.active{color:#06251c;background:var(--teal)}
+.dock button .dot{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--gold);display:none}
+.dock button.partial .dot{display:block}
+.dock button.complete{color:var(--teal)}
+.dock button.complete.active{color:#06251c}
+
+/* ---------- modal + toast ---------- */
+.modal-back{position:fixed;inset:0;z-index:50;background:rgba(2,5,6,.72);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:18px}
+.modal-back.show{display:flex}
+.modal{background:var(--card2);border:1px solid var(--line2);border-radius:18px;padding:24px;max-width:430px;width:100%}
+.modal h2{font-family:"Sora",sans-serif;margin:0 0 10px;font-size:1.25rem}
+.modal p{color:var(--muted);margin:0 0 20px}
+.modal-btns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.btn.solid{background:var(--teal);color:#06251c;border-color:var(--teal)}
+.btn.solid-red{background:var(--rose);color:#2b0712;border-color:var(--rose)}
+.toast{position:fixed;left:50%;transform:translate(-50%,16px);z-index:60;opacity:0;pointer-events:none;
+  bottom:calc(var(--dock-h) + 26px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  background:rgba(9,20,23,.95);border:1px solid rgba(46,230,184,.5);color:var(--ink);
+  padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;transition:all .3s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:760px){
+  .wrap{padding:18px 12px 6px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .dash{padding:18px 15px}
+  .dash-top{justify-content:center}
+  .ringbox{width:128px;height:128px}
+  .ch-head{padding:17px 15px 13px}
+  .ch-body{padding:2px 12px 16px}
+  .ch-head-main{flex-wrap:wrap}
+  .ch-actions{width:100%}
+  .ch-actions .mini-btn{flex:1}
+  .item .txt{font-size:.93rem}
+  .toolbar{top:6px}
+  .chapter{scroll-margin-top:196px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+  .reveal{opacity:1;transform:none}
+}
+@media print{
+  #particles,.aurora,.grid-overlay,.dock,.toolbar,.toast,.modal-back,.ch-actions{display:none !important}
+  body{background:#fff;color:#111;padding-bottom:0}
+  .chapter,.dash{background:#fff;border-color:#ccc;break-inside:avoid}
+  .chapter.collapsed .ch-body{display:block}
+  .item .txt,.ch-focus,.lede,.legend{color:#222}
+  h1 .grad{color:#111;-webkit-text-fill-color:#111}
+}
+</style>
+</head>
+<body>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">CBSE Class 12 · Physics · Board Revision Tracker</p>
+    <h1>Tick the syllabus. <span class="grad">Own the paper.</span></h1>
+    <p class="lede">All 14 chapters of the current CBSE / NCERT Class 12 Physics syllabus, broken into broad topics and detailed subtopics — concepts, formulas, derivations, laws, ray and circuit diagrams, graphs, numericals, distinguishing points and the exceptions examiners love. Tick each subtopic only when you can recall and apply it without looking.</p>
+    <div class="legend">
+      <span><span class="tag e">ESSENTIAL</span> <b>Board core</b> — finish these first, in every chapter.</span>
+      <span><span class="tag s">SUPPLEMENTARY</span> <b>Revision stretch</b> — extra derivations, graph work and drill numericals for full marks.</span>
+    </div>
+  </header>
+
+  <section class="dash reveal" id="dash" aria-label="Overall progress">
+    <div class="dash-top">
+      <div class="ringbox">
+        <svg width="148" height="148" viewBox="0 0 148 148" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2ee6b8"/><stop offset="55%" stop-color="#19b8d6"/><stop offset="100%" stop-color="#9b7bff"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="74" cy="74" r="62"></circle>
+          <circle class="ring-fg" id="ringFg" cx="74" cy="74" r="62"></circle>
+        </svg>
+        <div class="ring-label"><span class="pct" id="overallPct">0%</span><span class="cap">Complete</span></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="num" id="statDone">0 / 0</div><div class="lbl">Subtopics completed</div></div>
+        <div class="stat"><div class="num" id="statEssential">0 / 0</div><div class="lbl">Essential subtopics done</div></div>
+        <div class="stat"><div class="num" id="statChapters">0 / 14</div><div class="lbl">Chapters fully finished</div></div>
+        <div class="stat"><div class="num" id="statTime">—</div><div class="lbl">Suggested study time left*</div></div>
+      </div>
+    </div>
+    <div class="bar-track" role="progressbar" aria-label="Overall syllabus completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barTrack">
+      <div class="bar-fill" id="barFill"></div>
+    </div>
+    <div class="bar-note">
+      <span id="barMsg"><strong>Start with Chapter 1.</strong> One honest tick at a time.</span>
+      <span>*First-pass estimate: NCERT + examples + PYQs. Revision rounds run far faster.</span>
+    </div>
+  </section>
+
+  <div class="toolbar" role="region" aria-label="Checklist controls">
+    <div class="toolbar-row">
+      <label class="search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a7bcb4" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input type="search" id="searchInput" placeholder="Search a topic — e.g. Gauss, resonance, fringe width…" aria-label="Search subtopics">
+      </label>
+      <div class="seg" id="filterSeg" role="group" aria-label="Filter subtopics">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="E" aria-pressed="false">Essential</button>
+        <button type="button" data-filter="S" aria-pressed="false">Supplementary</button>
+        <button type="button" data-filter="remaining" aria-pressed="false">Remaining</button>
+        <button type="button" data-filter="done" aria-pressed="false">Done</button>
+      </div>
+    </div>
+    <div class="toolbar-row">
+      <button type="button" class="btn" id="expandBtn">Expand all</button>
+      <button type="button" class="btn" id="collapseBtn">Collapse all</button>
+      <button type="button" class="btn" id="exportBtn">Export progress</button>
+      <button type="button" class="btn" id="importBtn">Import progress</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <button type="button" class="btn" id="copyBtn">Copy summary</button>
+      <button type="button" class="btn danger" id="resetBtn">Reset progress</button>
+    </div>
+    <p class="save-note"><strong>Your ticks auto-save</strong> in this browser and come back when you reload. Use <strong>Export progress</strong> to back them up or move them to another device, and <strong>Import progress</strong> to restore that file anywhere.</p>
+  </div>
+
+  <main id="chapters"></main>
+  <div class="empty" id="emptyState">
+    <p style="margin:0 0 6px;font-weight:800;color:var(--ink)">Nothing matches that filter.</p>
+    <p style="margin:0">Try a different search word, or switch the filter back to “All”.</p>
+  </div>
+
+  <footer>
+    Built on the current rationalised NCERT Class 12 Physics textbook (14 chapters) and CBSE syllabus — deleted / out-of-syllabus topics are excluded.
+    Chapter marks shown are approximate, split from the official CBSE grouped-unit weightage for the 70-mark theory paper (Units I+II: 16, III+IV: 17, V+VI: 18, VII+VIII: 12, IX: 7) and can shift slightly year to year.
+    Suggested times assume a first proper pass with NCERT examples, in-text questions, exercises and previous-year questions.
+  </footer>
+</div>
+
+<nav class="dock" id="dock" aria-label="Jump to chapter"></nav>
+
+<div class="modal-back" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+  <div class="modal">
+    <h2 id="resetTitle">Reset all progress?</h2>
+    <p id="resetText">Every tick in all 14 chapters will be cleared. Export your progress first if you want a backup.</p>
+    <div class="modal-btns">
+      <button type="button" class="btn" id="resetCancel">Keep my ticks</button>
+      <button type="button" class="btn solid-red" id="resetConfirm">Yes, reset everything</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* E = Essential (board core) · S = Supplementary (revision stretch) */
+var CHAPTERS = [
+{title:"Electric Charges and Fields", time:"8–10 hrs", hours:9, marks:5, hue:165,
+ focus:"Coulomb’s law, field and flux, dipole torque and Gauss’s law — the vector-and-diagram foundation of the whole electricity block. Sign conventions and symmetry arguments win marks here.",
+ groups:[
+  {name:"Charge & Coulomb’s law", items:[
+   ["Electric charge: quantisation q = ne, conservation, additivity; basic charge e = 1.6×10⁻¹⁹ C","E"],
+   ["Conductors, insulators and charging by conduction / induction / friction","E"],
+   ["Coulomb’s law F = (1/4πε₀)·q₁q₂/r² — vector form, direction, superposition principle","E"],
+   ["Coulomb’s law numericals: two/three charges, equilibrium of a charge, force in a medium (÷K)","E"],
+   ["Comparison of electrostatic vs gravitational force; why gravity is negligible for charges","S"]]},
+  {name:"Electric field & field lines", items:[
+   ["Electric field E = F/q₀; field of a point charge E = (1/4πε₀)·q/r² — direction rules","E"],
+   ["Superposition of fields from multiple point charges (components, symmetry shortcuts)","E"],
+   ["Electric field lines: properties — never cross, start/end on charges, density ∝ |E|, ⊥ to conductor surface","E"],
+   ["Field-line patterns: single +/− charge, dipole, two like charges, uniform field","E"],
+   ["Motion of a charged particle in a uniform electric field (a = qE/m, projectile analogy)","S"]]},
+  {name:"Electric dipole", items:[
+   ["Dipole moment p = q·(2a), direction from −q to +q; unit C·m","E"],
+   ["Field on the axial line: E = (1/4πε₀)·2pr/(r²−a²)² → 2p/(4πε₀r³) for r ≫ a (derivation)","E"],
+   ["Field on the equatorial line: E = −p/(4πε₀(r²+a²)³ᐟ²) → −p/(4πε₀r³) (derivation)","E"],
+   ["Torque on a dipole in uniform field τ = pE sinθ = p × E; stable/unstable equilibrium","E"],
+   ["Potential energy of a dipole U = −p·E = −pE cosθ; work in rotating a dipole","E"],
+   ["Dipole in a non-uniform field: net force + torque (qualitative)","S"]]},
+  {name:"Electric flux & Gauss’s law", items:[
+   ["Electric flux Φ = E·A = EA cosθ; flux through a closed surface; unit N·m²/C","E"],
+   ["Gauss’s law ∮E·dA = q_enc/ε₀ — statement, meaning, when it is useful (symmetry)","E"],
+   ["Flux numericals: charge inside/outside, flux through cube faces, E·A with angles","E"],
+   ["Field of an infinitely long straight wire: E = λ/(2πε₀r) (derivation with cylindrical Gaussian surface)","E"],
+   ["Field of an infinite plane sheet: E = σ/(2ε₀); two parallel sheets — field between and outside","E"],
+   ["Field of a uniformly charged spherical shell: outside E = q/(4πε₀r²), inside E = 0 (derivation + graph)","E"],
+   ["E vs r graph for shell; field just outside a charged conductor E = σ/ε₀","E"],
+   ["Gauss’s law conceptual traps: flux depends only on enclosed charge, E depends on all charges","S"],
+   ["NCERT exercise + PYQs: dipole field/torque, Gauss derivations, flux MCQs","S"]]}]},
+{title:"Electrostatic Potential and Capacitance", time:"9–11 hrs", hours:10, marks:5, hue:190,
+ focus:"Potential, equipotentials, capacitors and dielectrics — the most derivation-and-numerical chapter of Unit I. Energy stored and charge sharing are repeat board favourites.",
+ groups:[
+  {name:"Potential & potential difference", items:[
+   ["Electric potential V = W/q₀; potential due to a point charge V = (1/4πε₀)·q/r (derivation)","E"],
+   ["Potential difference V_B − V_A = −∫E·dl; relation E = −dV/dr (uniform field: E = −ΔV/Δx)","E"],
+   ["Potential due to a system of charges (scalar superposition) — numericals","E"],
+   ["Potential due to a dipole: V = (1/4πε₀)·p cosθ/r²; axial and equatorial special cases","E"],
+   ["Potential energy of a system of charges: U = Σ (1/4πε₀)·qᵢqⱼ/rᵢⱼ; two-charge and three-charge numericals","E"],
+   ["Potential energy in an external field: U = qV; work done moving a charge between points","E"]]},
+  {name:"Equipotential surfaces", items:[
+   ["Equipotential surface: definition, no work along it, E always ⊥ to it","E"],
+   ["Shapes: point charge (spheres), uniform field (planes), dipole pattern; spacing vs field strength","E"],
+   ["Why equipotentials never intersect; conductor surface is an equipotential","S"]]},
+  {name:"Capacitance & parallel-plate capacitor", items:[
+   ["Capacitance C = Q/V; unit farad; capacitance of an isolated sphere C = 4πε₀R","E"],
+   ["Parallel-plate capacitor C = ε₀A/d — derivation via Gauss’s law","E"],
+   ["Effect of plate area, separation and medium on C, Q, V, E (battery connected vs disconnected)","E"],
+   ["Energy stored U = ½CV² = ½QV = Q²/2C; energy density u = ½ε₀E²","E"],
+   ["Charge sharing between two capacitors: common potential, energy loss ΔU (numericals)","E"]]},
+  {name:"Combinations & dielectrics", items:[
+   ["Capacitors in series: 1/C = Σ1/Cᵢ, same charge, V divides inversely","E"],
+   ["Capacitors in parallel: C = ΣCᵢ, same voltage, charge divides proportionally","E"],
+   ["Mixed combination networks — reducing step by step, charge/voltage on each capacitor","E"],
+   ["Dielectric: polarisation, dielectric constant K; C = Kε₀A/d; E reduces to E₀/K","E"],
+   ["Partially filled capacitor (dielectric slab of thickness t): C = ε₀A/(d − t + t/K)","E"],
+   ["Dielectric inserted with battery connected vs disconnected — Q, V, E, U changes table","E"],
+   ["Force between capacitor plates F = Q²/(2ε₀A) = ½QE (why the ½)","S"],
+   ["NCERT exercise + PYQs: combination networks, dielectric slabs, energy loss","S"]]}]},
+{title:"Current Electricity", time:"10–12 hrs", hours:11, marks:6, hue:215,
+ focus:"Drift velocity to potentiometer — circuit-solving speed is the skill. Kirchhoff networks, meter bridge and potentiometer numericals appear every year.",
+ groups:[
+  {name:"Current, drift & Ohm’s law", items:[
+   ["Electric current I = dq/dt; current density J = I/A; J = σE (vector form of Ohm’s law)","E"],
+   ["Drift velocity v_d = eEτ/m; I = neAv_d — derivation and numericals","E"],
+   ["Mobility μ = v_d/E; relaxation time τ; why drift is slow but signal is fast","E"],
+   ["Ohm’s law V = IR; resistance R = ρL/A; resistivity ρ and conductivity σ","E"],
+   ["Temperature dependence: ρ_T = ρ₀[1 + α(T−T₀)]; metals vs semiconductors vs alloys (manganin, constantan)","E"],
+   ["V–I graphs: ohmic vs non-ohmic (diode, filament bulb); stretching a wire — R ∝ L² at constant volume","E"],
+   ["Limitations of Ohm’s law; superconductors (qualitative)","S"]]},
+  {name:"Cells, emf & combinations", items:[
+   ["Emf ε vs terminal voltage V = ε − Ir (discharging) and V = ε + Ir (charging)","E"],
+   ["Internal resistance r: factors, measuring from V–I graph of a cell","E"],
+   ["Cells in series: ε_eq = Σεᵢ, r_eq = Σrᵢ (opposing cells sign care)","E"],
+   ["Cells in parallel (identical and non-identical): ε_eq formula, r_eq = r/n","E"],
+   ["Maximum power transfer condition R = r; power dissipated in R vs r","S"]]},
+  {name:"Kirchhoff’s laws & networks", items:[
+   ["Kirchhoff’s junction rule (ΣI = 0, charge conservation) and loop rule (ΣΔV = 0, energy conservation)","E"],
+   ["Sign conventions for resistors and cells while traversing a loop","E"],
+   ["Solving two-loop networks step by step; finding current through a specific branch","E"],
+   ["Series/parallel resistor combinations, including shorted resistors and symmetry tricks","E"],
+   ["Electrical energy and power: P = VI = I²R = V²/R; kWh unit; series vs parallel brightness of bulbs","E"]]},
+  {name:"Wheatstone bridge, meter bridge & potentiometer", items:[
+   ["Wheatstone bridge: balance condition P/Q = R/S (derivation via Kirchhoff)","E"],
+   ["Meter bridge: principle, l/(100−l) = R/S, end corrections, why balance near middle is accurate","E"],
+   ["Potentiometer principle: V ∝ l at constant current; potential gradient k = V/L","E"],
+   ["Comparing emf of two cells: ε₁/ε₂ = l₁/l₂ (circuit diagram + derivation)","E"],
+   ["Measuring internal resistance: r = R(l₁/l₂ − 1) (circuit diagram + derivation)","E"],
+   ["Why potentiometer is better than voltmeter (no current at balance); sensitivity factors","E"],
+   ["NCERT exercise + PYQs: Kirchhoff networks, potentiometer numericals, drift/resistivity","S"]]}]},
+{title:"Moving Charges and Magnetism", time:"10–12 hrs", hours:11, marks:6, hue:245,
+ focus:"Lorentz force, Biot–Savart, Ampere’s law and the galvanometer — direction rules (right-hand thumb, Fleming’s left hand) decide half the marks.",
+ groups:[
+  {name:"Magnetic force & Lorentz force", items:[
+   ["Magnetic field B; force on a moving charge F = q(v × B) = qvB sinθ — direction by right-hand rule","E"],
+   ["No work done by magnetic force; speed constant, only direction changes","E"],
+   ["Circular motion in uniform B: r = mv/(qB), T = 2πm/(qB), f = qB/(2πm) — independence from speed","E"],
+   ["Helical path when v has a component along B: radius + pitch p = v∥·T","E"],
+   ["Lorentz force F = qE + q(v × B); velocity selector v = E/B (crossed fields)","E"],
+   ["Cyclotron: principle, resonance condition, max energy, why it fails for electrons/neutrons","E"]]},
+  {name:"Force on conductors & torque on a loop", items:[
+   ["Force on a current-carrying conductor F = I(l × B) = IlB sinθ","E"],
+   ["Force between two parallel wires F/L = μ₀I₁I₂/(2πd); definition of the ampere; attraction vs repulsion","E"],
+   ["Torque on a rectangular loop τ = NIAB sinθ = m × B; magnetic moment m = NIA","E"],
+   ["Moving-coil galvanometer: construction, radial field, θ ∝ I, current/voltage sensitivity","E"],
+   ["Converting galvanometer to ammeter: shunt S = I_g·G/(I − I_g) (diagram + numericals)","E"],
+   ["Converting galvanometer to voltmeter: series R = V/I_g − G (diagram + numericals)","E"]]},
+  {name:"Biot–Savart law & field patterns", items:[
+   ["Biot–Savart law dB = (μ₀/4π)·I dl sinθ/r² — vector form and direction","E"],
+   ["Field at centre of a circular loop B = μ₀I/(2R); N turns; field on the axis B = μ₀IR²/[2(R²+x²)³ᐟ²] (derivation)","E"],
+   ["Field due to a straight wire (finite and infinite): B = μ₀I/(4πr)(sinφ₁+sinφ₂); infinite B = μ₀I/(2πr)","E"],
+   ["Right-hand thumb rule; field patterns around wire, loop and solenoid","E"],
+   ["Numericals: loop + wire combined fields, direction into/out of page","S"]]},
+  {name:"Ampere’s circuital law", items:[
+   ["Ampere’s law ∮B·dl = μ₀I_enc — statement and analogy with Gauss’s law","E"],
+   ["Field of a long straight wire via Ampere’s law (derivation)","E"],
+   ["Solenoid: B = μ₀nI inside, ≈0 outside (derivation with Amperian loop)","E"],
+   ["Toroid: B = μ₀NI/(2πr) inside the core (derivation)","E"],
+   ["NCERT exercise + PYQs: cyclotron, galvanometer conversion, Ampere derivations","S"]]}]},
+{title:"Magnetism and Matter", time:"5–6 hrs", hours:5.5, marks:3, hue:275,
+ focus:"Bar magnet as a dipole, Earth’s field elements, and dia/para/ferromagnetism — small chapter, very predictable questions.",
+ groups:[
+  {name:"Bar magnet & magnetic dipole", items:[
+   ["Bar magnet field lines; poles always in pairs; cutting a magnet","E"],
+   ["Magnetic moment of a bar magnet; magnet as equivalent solenoid (qualitative)","E"],
+   ["Field on axial line B = (μ₀/4π)·2mr/(r²−l²)² → (μ₀/4π)·2m/r³; equatorial B = −(μ₀/4π)·m/r³ (short magnet)","E"],
+   ["Torque τ = mB sinθ and potential energy U = −m·B for a magnet in uniform field","E"],
+   ["Dipole analogy table: electric dipole vs magnetic dipole formulas","S"]]},
+  {name:"Earth’s magnetism", items:[
+   ["Earth’s magnetic field elements: declination, inclination (dip δ), horizontal component B_H = B cosδ","E"],
+   ["Vertical component B_V = B sinδ; tanδ = B_V/B_H; dip = 0° at equator, 90° at poles","E"],
+   ["Numericals with B, B_H, dip angle; apparent dip in a plane at angle to meridian (tanδ′ = tanδ/cosθ)","S"]]},
+  {name:"Magnetic properties of materials", items:[
+   ["Magnetisation M, magnetic intensity H, B = μ₀(H + M); susceptibility χ = M/H; μ_r = 1 + χ","E"],
+   ["Diamagnetic: χ small negative, weakly repelled, temperature independent (Bi, Cu, water)","E"],
+   ["Paramagnetic: χ small positive, weakly attracted, χ ∝ 1/T Curie’s law (Al, Na, O₂)","E"],
+   ["Ferromagnetic: χ large positive, domains, hysteresis loop, retentivity & coercivity (Fe, Ni, Co)","E"],
+   ["Hysteresis applications: permanent magnets (high coercivity) vs transformer cores (low hysteresis loss)","E"],
+   ["Effect of temperature: ferromagnet → paramagnet above Curie temperature","E"],
+   ["NCERT exercise + PYQs: material identification, dip numericals, hysteresis graph reading","S"]]}]},
+{title:"Electromagnetic Induction", time:"7–8 hrs", hours:7.5, marks:4, hue:300,
+ focus:"Faraday’s and Lenz’s laws, motional emf, inductance and the AC generator — flux-change thinking plus graph questions.",
+ groups:[
+  {name:"Magnetic flux & Faraday’s law", items:[
+   ["Magnetic flux Φ_B = B·A = BA cosθ; unit weber; flux linkage NΦ","E"],
+   ["Faraday’s laws: induced emf ε = −dΦ_B/dt; average vs instantaneous emf","E"],
+   ["Ways to change flux: B, A, or θ — identifying the mechanism in given setups","E"],
+   ["Induced current I = ε/R and induced charge q = ΔΦ/R (independent of time)","E"],
+   ["Flux–time and emf–time graphs: reading slope, sign, area","E"]]},
+  {name:"Lenz’s law & motional emf", items:[
+   ["Lenz’s law: induced current opposes the change — energy conservation basis","E"],
+   ["Direction of induced current: magnet approaching/receding, coil in changing field (cases)","E"],
+   ["Motional emf ε = Blv (derivation); rod sliding on rails — current, force, power balance","E"],
+   ["Rotating rod in magnetic field ε = ½Bωl²; disc / spoke variants","S"]]},
+  {name:"Inductance & eddy currents", items:[
+   ["Self-induction: ε = −L dI/dt; self-inductance of a solenoid L = μ₀n²Al (derivation)","E"],
+   ["Mutual induction: ε₂ = −M dI₁/dt; M for two coaxial solenoids (derivation)","E"],
+   ["Energy stored in an inductor U = ½LI²; analogy with capacitor ½CV²","E"],
+   ["Eddy currents: cause, heating losses, uses (induction furnace, brakes, damping)","E"],
+   ["Reducing eddy currents: laminated core; factors affecting L and M","S"]]},
+  {name:"AC generator", items:[
+   ["AC generator: construction, working, ε = ε₀ sinωt with ε₀ = NBAω (derivation)","E"],
+   ["Graph of emf vs time; effect of rotating faster / more turns / stronger magnet","E"],
+   ["NCERT exercise + PYQs: Lenz direction cases, motional emf, inductance numericals","S"]]}]},
+{title:"Alternating Current", time:"8–10 hrs", hours:9, marks:4, hue:330,
+ focus:"Phasors, LCR resonance, power factor and the transformer — one good phasor diagram solves most numericals in this chapter.",
+ groups:[
+  {name:"AC basics & RMS values", items:[
+   ["AC voltage/current v = v₀ sinωt, i = i₀ sin(ωt + φ); peak, frequency, phase difference","E"],
+   ["RMS values V_rms = V₀/√2, I_rms = I₀/√2 (derivation idea); mean value over half cycle = 2I₀/π","E"],
+   ["Why AC meters read RMS; mains 220 V / 50 Hz meaning; peak of mains ≈ 311 V","E"]]},
+  {name:"R, L, C in AC circuits", items:[
+   ["Pure resistor: v and i in phase; phasor diagram","E"],
+   ["Pure inductor: i lags v by π/2; inductive reactance X_L = ωL; graph X_L vs f","E"],
+   ["Pure capacitor: i leads v by π/2; capacitive reactance X_C = 1/(ωC); graph X_C vs f","E"],
+   ["DC behaviour: capacitor blocks DC (X_C → ∞), inductor offers no reactance to steady DC","E"]]},
+  {name:"Series LCR, impedance & resonance", items:[
+   ["Series LCR: impedance Z = √[R² + (X_L − X_C)²]; I₀ = V₀/Z; phasor diagram (derivation)","E"],
+   ["Phase angle tanφ = (X_L − X_C)/R; voltage across each element (V_R, V_L, V_C can exceed supply)","E"],
+   ["Resonance: X_L = X_C, ω₀ = 1/√(LC), Z = R (minimum), current maximum, φ = 0","E"],
+   ["Resonance curve I vs f; sharpness and Q-factor Q = (1/R)√(L/C) = ω₀L/R; bandwidth","E"],
+   ["Numericals: impedance, phase, resonant frequency, voltages at resonance (voltage magnification)","E"]]},
+  {name:"Power in AC & LC oscillations", items:[
+   ["Average power P = V_rms I_rms cosφ; power factor cosφ = R/Z","E"],
+   ["Wattless current: pure L or C dissipates zero average power (φ = ±π/2)","E"],
+   ["Power factor improvement; why low power factor wastes transmission capacity","S"],
+   ["LC oscillations: energy exchange ½LI² ↔ q²/2C, frequency f = 1/(2π√LC) (qualitative)","S"]]},
+  {name:"Transformer", items:[
+   ["Transformer principle: mutual induction; V_s/V_p = N_s/N_p = I_p/I_s (ideal)","E"],
+   ["Step-up vs step-down; why AC is transmitted at high voltage (I²R loss reduction)","E"],
+   ["Energy losses: copper, eddy current (laminated core), hysteresis, flux leakage; efficiency","E"],
+   ["NCERT exercise + PYQs: LCR numericals, resonance graphs, transformer ratios","S"]]}]},
+{title:"Electromagnetic Waves", time:"4–5 hrs", hours:4.5, marks:3, hue:355,
+ focus:"Displacement current, the EM spectrum and wave properties — short, high-yield, mostly conceptual with a few E₀/B₀ numericals.",
+ groups:[
+  {name:"Displacement current & Maxwell", items:[
+   ["Displacement current I_d = ε₀ dΦ_E/dt — why Maxwell introduced it (capacitor charging paradox)","E"],
+   ["Ampere–Maxwell law ∮B·dl = μ₀(I_c + I_d); continuity of total current","E"],
+   ["Maxwell’s equations (qualitative statements) and prediction of EM waves","S"]]},
+  {name:"Nature of EM waves", items:[
+   ["EM wave: E and B perpendicular to each other and to propagation; E₀/B₀ = c","E"],
+   ["Speed c = 1/√(μ₀ε₀) = 3×10⁸ m/s; in a medium v = c/√(μ_r ε_r)","E"],
+   ["Energy and momentum carried by EM waves; radiation pressure (qualitative)","S"],
+   ["Numericals: E₀ from B₀, wavelength from frequency, direction of propagation (E × B)","E"]]},
+  {name:"EM spectrum", items:[
+   ["Spectrum order by wavelength/frequency: radio → micro → IR → visible → UV → X → gamma","E"],
+   ["Radio waves & microwaves: production, uses (broadcast, radar, microwave oven 2.45 GHz)","E"],
+   ["Infrared: heat waves, greenhouse effect, remote controls, night vision","E"],
+   ["Visible & ultraviolet: wavelength ranges, UV sources, ozone layer, effects on skin/eyes","E"],
+   ["X-rays & gamma rays: production, penetration, medical/industrial uses, hazards","E"],
+   ["Matching-type PYQs: band ↔ wavelength range ↔ application","S"]]}]},
+{title:"Ray Optics and Optical Instruments", time:"12–14 hrs", hours:13, marks:9, hue:25,
+ focus:"The single biggest chapter in the paper — mirrors, refraction, TIR, prism, lenses and instruments. Ray diagrams drawn cleanly are half the answer.",
+ groups:[
+  {name:"Reflection & spherical mirrors", items:[
+   ["Laws of reflection; plane mirror image properties; sign convention (Cartesian)","E"],
+   ["Spherical mirrors: pole, centre, focus f = R/2; ray-diagram rules","E"],
+   ["Mirror formula 1/v + 1/u = 1/f (derivation) and magnification m = −v/u","E"],
+   ["Image formation table for concave/convex mirrors at all object positions","E"],
+   ["Numericals: mirror formula, magnification, object moving (image speed idea)","E"]]},
+  {name:"Refraction & total internal reflection", items:[
+   ["Refraction laws, refractive index μ = c/v = sin i/sin r; μ₂₁ = μ₂/μ₁; real vs apparent depth","E"],
+   ["Refraction at a single spherical surface: μ₂/v − μ₁/u = (μ₂−μ₁)/R (derivation + numericals)","E"],
+   ["Total internal reflection: critical angle sin C = μ_rarer/μ_denser; conditions","E"],
+   ["TIR applications: optical fibre, prism reflectors, mirage, diamond brilliance","E"],
+   ["Apparent depth / raised coin numericals; slab lateral shift (qualitative)","S"]]},
+  {name:"Prism & dispersion", items:[
+   ["Prism: deviation δ = i + e − A; δ–i graph and minimum deviation δ_m","E"],
+   ["Refractive index of prism μ = sin[(A+δ_m)/2] / sin(A/2) (derivation)","E"],
+   ["Dispersion: μ depends on λ (Cauchy idea); spectrum, angular dispersion, dispersive power","E"],
+   ["Rainbow formation: refraction + TIR + dispersion in droplets (primary/secondary)","S"]]},
+  {name:"Lenses", items:[
+   ["Lens maker’s formula 1/f = (μ−1)(1/R₁ − 1/R₂) (derivation)","E"],
+   ["Thin lens formula 1/v − 1/u = 1/f; magnification m = v/u; power P = 1/f (dioptre)","E"],
+   ["Image formation table for convex/concave lenses; ray diagrams","E"],
+   ["Combination of lenses in contact: 1/F = 1/f₁ + 1/f₂, P = P₁ + P₂; separated lenses (image of image)","E"],
+   ["Lens immersed in liquid: focal length change, μ_lens vs μ_liquid cases (converging → diverging)","E"],
+   ["Half-covered lens, cut lens (along/perpendicular to axis) — image intensity and focal length","S"]]},
+  {name:"Optical instruments", items:[
+   ["Simple microscope: magnifying power m = 1 + D/f (near point), D/f (infinity); ray diagram","E"],
+   ["Compound microscope: m = m_o × m_e, tube length, ray diagram, final image at D vs infinity","E"],
+   ["Astronomical telescope (refracting): m = −f_o/f_e (infinity), −(f_o/f_e)(1 + D/f_e) (near point); tube length f_o + f_e","E"],
+   ["Reflecting telescope (Cassegrain): advantages over refracting — no chromatic aberration, large aperture","E"],
+   ["Numericals: microscope/telescope magnification and tube length adjustments","E"],
+   ["NCERT exercise + PYQs: lens-maker, prism δ_m, instrument numericals, ray diagrams","S"]]}]},
+{title:"Wave Optics", time:"8–10 hrs", hours:9, marks:6, hue:50,
+ focus:"Huygens’ principle, interference, diffraction and polarisation — derivations of fringe width and single-slit minima are guaranteed long-answer material.",
+ groups:[
+  {name:"Huygens’ principle & wavefronts", items:[
+   ["Wavefront types: spherical, cylindrical, plane; ray ⊥ wavefront","E"],
+   ["Huygens’ principle: secondary wavelets, envelope construction","E"],
+   ["Proof of laws of reflection using Huygens’ principle (diagram)","E"],
+   ["Proof of Snell’s law of refraction using Huygens’ principle; v₂/v₁ = sin r/sin i","E"],
+   ["Wavefront behaviour at lens/prism/mirror (plane → converging etc.)","S"]]},
+  {name:"Interference & Young’s double slit", items:[
+   ["Coherent sources: constant phase difference; why two independent bulbs don’t interfere","E"],
+   ["Superposition: resultant intensity I = I₁ + I₂ + 2√(I₁I₂) cosφ; I_max/I_min ratio","E"],
+   ["Path difference Δ = d sinθ ≈ xd/D; constructive Δ = nλ, destructive Δ = (n+½)λ","E"],
+   ["Fringe width β = λD/d (derivation); fringe positions x_n = nλD/d","E"],
+   ["Effect of white light (central white fringe, coloured fringes), immersion in liquid (β ÷ μ)","E"],
+   ["Numericals: fringe width, missing order, shift with thin film / different λ","E"],
+   ["Energy conservation in interference: redistribution, not destruction","S"]]},
+  {name:"Diffraction", items:[
+   ["Single-slit diffraction: minima a sinθ = nλ (n = ±1, ±2…), central maximum width 2λD/a (derivation)","E"],
+   ["Intensity pattern graph: central maximum twice as wide, secondary maxima weaker","E"],
+   ["Interference vs diffraction comparison table (fringe width, intensity, number of fringes)","E"],
+   ["Resolving power: microscope 2μ sinθ/λ idea; telescope D/(1.22λ); Rayleigh criterion","S"]]},
+  {name:"Polarisation", items:[
+   ["Polarisation proves transverse nature of light; plane of vibration/polarisation","E"],
+   ["Polariser–analyser; Malus’s law I = I₀ cos²θ (numericals with two/three polaroids)","E"],
+   ["Polarisation by reflection: Brewster’s law μ = tan i_p; reflected ⊥ refracted ray at i_p","E"],
+   ["Uses: sunglasses, LCD, stress analysis; unpolarised → polarised intensity halves","S"],
+   ["NCERT exercise + PYQs: YDSE numericals, diffraction minima, Malus/Brewster","S"]]}]},
+{title:"Dual Nature of Radiation and Matter", time:"6–7 hrs", hours:6.5, marks:4, hue:80,
+ focus:"Photoelectric effect and de Broglie waves — Einstein’s equation and stopping-potential graphs, small chapter with very fixed question patterns.",
+ groups:[
+  {name:"Photoelectric effect", items:[
+   ["Photoelectric emission: experimental setup, observations (instantaneous, threshold frequency)","E"],
+   ["Effect of intensity, frequency and potential on photocurrent (I–V graphs)","E"],
+   ["Stopping potential V₀ and maximum KE: K_max = eV₀; V₀ vs ν graph, slope = h/e","E"],
+   ["Work function φ₀, threshold frequency ν₀ and wavelength λ₀: φ₀ = hν₀ = hc/λ₀","E"],
+   ["Failures of wave theory: no time lag, threshold, K_max independent of intensity","E"]]},
+  {name:"Einstein’s photoelectric equation", items:[
+   ["Photon: E = hν = hc/λ, momentum p = h/λ; photon–electron collision picture","E"],
+   ["Einstein’s equation K_max = hν − φ₀ (derivation from energy conservation)","E"],
+   ["Numericals: K_max, V₀, threshold wavelength, photons per second from power","E"],
+   ["Graph questions: V₀ vs ν for different metals (parallel lines, intercepts)","E"]]},
+  {name:"Matter waves", items:[
+   ["de Broglie hypothesis λ = h/p = h/(mv); λ for electron accelerated through V: λ = h/√(2meV) ≈ 12.27/√V Å","E"],
+   ["Davisson–Germer experiment: electron diffraction confirms matter waves","E"],
+   ["Numericals: λ of electron/proton/particle; comparing λ at same KE or same momentum","E"],
+   ["Why matter waves aren’t seen for macroscopic objects; wave–particle duality summary","S"],
+   ["NCERT exercise + PYQs: Einstein equation, de Broglie numericals, graph MCQs","S"]]}]},
+{title:"Atoms", time:"6–7 hrs", hours:6.5, marks:4, hue:110,
+ focus:"Bohr’s model and hydrogen spectrum — energy levels, radii and spectral series numericals follow a tight, learnable pattern.",
+ groups:[
+  {name:"Alpha-particle scattering & Rutherford model", items:[
+   ["Geiger–Marsden experiment: observations and conclusions (nucleus, mostly empty atom)","E"],
+   ["Distance of closest approach and impact parameter (qualitative + formula idea)","S"],
+   ["Drawbacks of Rutherford model: stability and discrete spectra unexplained","E"]]},
+  {name:"Bohr’s model of hydrogen atom", items:[
+   ["Bohr’s postulates: stationary orbits, angular momentum mvr = nh/2π, hν = Eᵢ − E_f","E"],
+   ["Radius of nth orbit r_n = ε₀n²h²/(πme²) ∝ n²; r₁ = 0.53 Å (derivation)","E"],
+   ["Velocity and total energy: E_n = −13.6/n² eV (derivation); KE = −E, PE = 2E","E"],
+   ["Ionisation energy, excitation energy/potential; ground vs excited states","E"],
+   ["Numericals: energy/radius for n, transitions, ionisation from excited state","E"],
+   ["Limitations of Bohr model (multi-electron atoms, fine structure, intensity)","S"]]},
+  {name:"Hydrogen spectrum", items:[
+   ["Spectral series: Lyman (UV), Balmer (visible), Paschen/Brackett/Pfund (IR) — n_f values","E"],
+   ["Rydberg formula 1/λ = R(1/n_f² − 1/nᵢ²); series limit and longest wavelength of a series","E"],
+   ["Energy-level diagram of hydrogen with transitions marked","E"],
+   ["Numericals: wavelength of a line, number of lines from level n = n(n−1)/2","E"],
+   ["NCERT exercise + PYQs: Bohr derivations, series wavelengths, excitation","S"]]}]},
+{title:"Nuclei", time:"6–7 hrs", hours:6.5, marks:4, hue:140,
+ focus:"Binding energy, radioactivity and fission/fusion — mass-defect numericals and half-life calculations are the scoring core.",
+ groups:[
+  {name:"Nuclear composition & size", items:[
+   ["Nucleus composition: Z protons, N neutrons, A = Z + N; isotopes, isobars, isotones","E"],
+   ["Nuclear radius R = R₀A¹ᐟ³, R₀ ≈ 1.2 fm; nuclear density constant (~2.3×10¹⁷ kg/m³)","E"],
+   ["Atomic mass unit u; mass–energy equivalence E = mc²; 1 u ≡ 931.5 MeV","E"]]},
+  {name:"Mass defect & binding energy", items:[
+   ["Mass defect Δm = [Zm_p + (A−Z)m_n] − m_nucleus; binding energy BE = Δm·c²","E"],
+   ["Binding energy per nucleon vs A curve: peak near Fe-56, interpretation for fission/fusion","E"],
+   ["Numericals: BE and BE/A from atomic masses (electron-mass care with atomic vs nuclear mass)","E"],
+   ["Nuclear force: short range, charge independent, saturating, strongest force","E"]]},
+  {name:"Radioactivity", items:[
+   ["α, β⁺, β⁻, γ decay: equations, changes in Z and A, penetrating/ionising power","E"],
+   ["Decay law N = N₀e^(−λt); half-life T½ = ln2/λ; mean life τ = 1/λ","E"],
+   ["Activity A = λN; unit becquerel/curie; activity–time graph","E"],
+   ["Numericals: fraction remaining after n half-lives, age estimation idea (carbon dating)","E"]]},
+  {name:"Fission & fusion", items:[
+   ["Nuclear fission: ²³⁵U + n chain reaction, energy per fission ≈ 200 MeV, Q-value calculation","E"],
+   ["Nuclear reactor basics: moderator, control rods, coolant (roles)","S"],
+   ["Nuclear fusion: p–p cycle in stars, conditions (high T, confinement), energy per nucleon higher","E"],
+   ["Fission vs fusion comparison; why both release energy (BE/A curve)","E"],
+   ["NCERT exercise + PYQs: mass defect, half-life, Q-value numericals","S"]]}]},
+{title:"Semiconductor Electronics: Materials, Devices and Simple Circuits", time:"8–10 hrs", hours:9, marks:7, hue:185,
+ focus:"p–n junction, diode applications and logic gates — truth tables and I–V characteristics carry a full 7 marks; very learnable, very scoring.",
+ groups:[
+  {name:"Semiconductors & doping", items:[
+   ["Energy bands: valence/conduction band, band gap — conductor, semiconductor, insulator comparison","E"],
+   ["Intrinsic semiconductor: electrons = holes, conductivity rises with temperature (vs metals)","E"],
+   ["Extrinsic: n-type (pentavalent donor, electrons majority) and p-type (trivalent acceptor, holes majority)","E"],
+   ["Energy-band diagrams for n-type and p-type; Fermi level position idea","S"]]},
+  {name:"p–n junction diode", items:[
+   ["p–n junction formation: diffusion, depletion region, barrier potential (~0.7 V Si, 0.3 V Ge)","E"],
+   ["Forward bias: barrier lowers, current flows; reverse bias: barrier rises, tiny saturation current","E"],
+   ["I–V characteristics graph: knee voltage, breakdown region; dynamic resistance r_d = ΔV/ΔI","E"],
+   ["Diode as rectifier: half-wave and full-wave (centre-tap/bridge) circuits + output waveforms","E"]]},
+  {name:"Special diodes & applications", items:[
+   ["Zener diode: reverse breakdown, I–V graph, Zener voltage","E"],
+   ["Zener as voltage regulator: circuit, series resistance role, regulation explanation","E"],
+   ["LED: forward bias emission, material decides colour, uses; symbol","E"],
+   ["Photodiode: reverse bias, photocurrent ∝ light intensity, uses; solar cell: photovoltaic, I–V in fourth quadrant","E"],
+   ["Solar cell vs photodiode vs LED comparison; symbols of all diodes","S"]]},
+  {name:"Logic gates", items:[
+   ["OR, AND, NOT gates: symbols, Boolean expressions, truth tables","E"],
+   ["NAND and NOR as universal gates — building NOT/AND/OR from NAND (and from NOR)","E"],
+   ["Truth table of a given gate combination (output for all input sets)","E"],
+   ["Identifying a gate from its truth table / waveform inputs","E"],
+   ["NCERT exercise + PYQs: rectifier waveforms, Zener regulator, gate combinations","S"]]}]}
+];
+
+/* Extra granular drill items, merged into each chapter before rendering */
+var EXTRA = [
+[{name:"Formula & graph drill", items:[
+ ["Vector addition of forces/fields at angles — parallelogram and component method practice","S"],
+ ["E vs r graph for point charge (1/r²) and potential vs r (1/r) — sketch and compare","S"],
+ ["Field at centre of charged ring / arc (symmetry argument, qualitative)","S"],
+ ["Charging by induction sequence with earthing — diagram steps","S"],
+ ["Dipole field numericals: axial vs equatorial at same distance (ratio 2:1)","S"],
+ ["Gauss’s law: flux through open surface, hemispherical surface problems","S"],
+ ["Shielding: E = 0 inside a hollow conductor cavity (electrostatic shielding)","S"],
+ ["Assertion–reason drill: field lines, flux, dipole torque","S"],
+ ["Case-based PYQ set: charged shell + point charge combinations","S"],
+ ["Units & dimensions check: E (N/C = V/m), flux, dipole moment","S"]]}],
+[{name:"Formula & graph drill", items:[
+ ["V vs r graph inside/outside a charged spherical shell (constant inside)","S"],
+ ["Equipotential spacing numericals: E from ΔV/Δx between surfaces","S"],
+ ["Work done by external agent vs by field — sign discipline in numericals","S"],
+ ["Capacitor with dielectric slab partially inserted sideways (parallel combination idea)","S"],
+ ["Spherical capacitor idea and earth’s capacitance (~711 μF) as a fun check","S"],
+ ["Energy density numericals u = ½ε₀E² in the gap","S"],
+ ["Charge redistribution with a battery still connected — trick cases","S"],
+ ["Assertion–reason drill: equipotentials, dielectric effect, energy loss","S"],
+ ["Case-based PYQ set: capacitor network with dielectric","S"],
+ ["Graph: Q vs V slope = C; energy vs charge parabola","S"]]}],
+[{name:"Formula & graph drill", items:[
+ ["Drift velocity numericals with n for copper; electron transit time","S"],
+ ["Resistivity vs temperature graphs: metal, semiconductor, alloy","S"],
+ ["Ammeter/voltmeter resistance effects on circuit readings (ideal vs real)","S"],
+ ["Heating effect: fuse wire material, rating; series bulbs power comparison","S"],
+ ["Kirchhoff network with two cells opposing — charging current case","S"],
+ ["Meter bridge: interchanging R and S, balance point shift questions","S"],
+ ["Potentiometer: balance point beyond wire length — remedies (series resistance, longer wire)","S"],
+ ["Assertion–reason drill: emf vs terminal voltage, drift, Kirchhoff","S"],
+ ["Case-based PYQ set: potentiometer / meter bridge data table","S"],
+ ["Equivalent resistance of cube / symmetric networks (stretch)","S"]]}],
+[{name:"Formula & graph drill", items:[
+ ["Radius/period numericals: proton vs alpha particle in same B","S"],
+ ["Force direction drill: Fleming’s left-hand rule in varied orientations","S"],
+ ["Torque on loop at angles; work in rotating loop from θ₁ to θ₂","S"],
+ ["Galvanometer sensitivity: increasing N, A, B vs resistance trade-off","S"],
+ ["Ammeter/voltmeter conversion numericals with range extension","S"],
+ ["Field at a point due to two parallel wires — null point location","S"],
+ ["Solenoid end field = half of centre field (qualitative)","S"],
+ ["Assertion–reason drill: Lorentz force, cyclotron, Ampere’s law","S"],
+ ["Case-based PYQ set: charged particle trajectories in B","S"],
+ ["Biot–Savart vs Ampere’s law — when each is usable","S"]]}],
+[{name:"Formula & graph drill", items:[
+ ["Neutral points with bar magnet in Earth’s field (axial/equatorial placement)","S"],
+ ["Oscillation period of a magnet T = 2π√(I/mB) — ratio numericals","S"],
+ ["Susceptibility values order-of-magnitude for dia/para/ferro materials","S"],
+ ["Hysteresis loop sketching: labelling retentivity, coercivity, saturation","S"],
+ ["Domain theory explanation for magnetisation/demagnetisation","S"],
+ ["Assertion–reason drill: Curie temperature, hysteresis applications","S"],
+ ["Case-based PYQ set: identifying material from χ sign/magnitude","S"],
+ ["Dip angle numericals at equator/poles and apparent dip","S"]]}],
+[{name:"Formula & graph drill", items:[
+ ["Induced emf in a coil entering/leaving a field region — graph vs time","S"],
+ ["Flux linkage numericals with N turns and changing angle (cosθ)","S"],
+ ["Motional emf with rod at angle to B and to velocity","S"],
+ ["Self-inductance numericals: solenoid geometry changes","S"],
+ ["Mutual inductance: effect of core, turns, separation","S"],
+ ["Energy in inductor vs capacitor analogy table","S"],
+ ["Assertion–reason drill: Lenz’s law, eddy currents","S"],
+ ["Case-based PYQ set: generator output graph reading","S"],
+ ["Induced charge numericals q = NΔΦ/R","S"]]}],
+[{name:"Formula & graph drill", items:[
+ ["Phasor diagram drill: drawing V_R, V_L, V_C to scale","S"],
+ ["Impedance vs frequency graph; current vs frequency at different R","S"],
+ ["Q-factor numericals and bandwidth Δω = R/L","S"],
+ ["Voltage magnification at resonance V_L = Q·V_supply","S"],
+ ["Power factor numericals: cosφ from R and Z; average vs instantaneous power","S"],
+ ["Transformer numericals with efficiency < 100%","S"],
+ ["Assertion–reason drill: resonance, wattless current, transformer losses","S"],
+ ["Case-based PYQ set: LCR data (V_R, V_L, V_C readings)","S"],
+ ["Series vs parallel resonance distinction (qualitative)","S"]]}],
+[{name:"Formula & graph drill", items:[
+ ["Displacement current numerical: I_d = I_c in charging capacitor","S"],
+ ["E and B amplitude numericals from intensity idea (qualitative)","S"],
+ ["Spectrum wavelength ranges memorised in order with one use each","S"],
+ ["Which band for: TV remote, radar, cancer treatment, bone imaging, sterilisation","S"],
+ ["Assertion–reason drill: displacement current, EM wave nature","S"],
+ ["Case-based PYQ set: spectrum matching table","S"],
+ ["Greenhouse effect and ozone layer — band responsible each","S"],
+ ["EM waves vs sound/mechanical waves comparison","S"]]}],
+[{name:"Formula & graph drill", items:[
+ ["Mirror/lens formula sign-convention drill set (10 quick cases)","S"],
+ ["Object at focus / centre of curvature special cases for mirror and lens","S"],
+ ["Refraction through glass slab: lateral shift and no angular deviation","S"],
+ ["Critical angle numericals for water/glass/diamond; TIR in prism (45°–90°–45°)","S"],
+ ["Prism: δ–i graph sketching and minimum deviation conditions","S"],
+ ["Lens power combination with diverging lens; net nature of combination","S"],
+ ["Microscope/telescope: effect of increasing f_o, f_e on magnification","S"],
+ ["Assertion–reason drill: TIR, dispersion, lens in liquid","S"],
+ ["Case-based PYQ set: optical instrument specifications","S"],
+ ["Ray diagram practice: compound microscope and telescope from memory","S"]]}],
+[{name:"Formula & graph drill", items:[
+ ["Fringe position numericals: nth bright/dark fringe distance from centre","S"],
+ ["Two wavelengths coinciding fringes (least distance where maxima overlap)","S"],
+ ["Intensity at a point with given path difference (I = 4I₀cos²(φ/2))","S"],
+ ["Diffraction: angular width of central maximum numericals","S"],
+ ["YDSE with slit separation / screen distance changed — β scaling","S"],
+ ["Polaroid chain numericals: three polaroids at angles","S"],
+ ["Assertion–reason drill: coherence, polarisation, diffraction","S"],
+ ["Case-based PYQ set: YDSE experimental data","S"],
+ ["Huygens construction practice: plane wave refracting into denser medium","S"]]}],
+[{name:"Formula & graph drill", items:[
+ ["Photon energy/wavelength conversions (eV ↔ J, hc = 1240 eV·nm shortcut)","S"],
+ ["Photocurrent vs intensity graph; saturation current meaning","S"],
+ ["de Broglie λ ratio: electron vs proton at same potential","S"],
+ ["Matter-wave λ vs KE graph (λ ∝ 1/√K)","S"],
+ ["Assertion–reason drill: threshold, stopping potential, duality","S"],
+ ["Case-based PYQ set: V₀ vs ν data table, extracting h and φ₀","S"],
+ ["Why photoelectric effect needs photon picture — 3-point answer","S"],
+ ["Work functions of common metals order (Cs lowest)","S"]]}],
+[{name:"Formula & graph drill", items:[
+ ["Energy-level diagram drawing from memory with series marked","S"],
+ ["Excitation by electron collision vs photon absorption distinction","S"],
+ ["Number of spectral lines from n = 4, 5 — cascade counting","S"],
+ ["Series limit wavelength numericals (Balmer limit 364.6 nm)","S"],
+ ["KE/PE/total energy values at n = 1, 2, 3 table","S"],
+ ["Assertion–reason drill: Bohr postulates, spectral series","S"],
+ ["Case-based PYQ set: hydrogen spectrum wavelengths","S"],
+ ["de Broglie standing-wave explanation of Bohr quantisation (2πr = nλ)","S"]]}],
+[{name:"Formula & graph drill", items:[
+ ["BE/A curve sketching with Fe peak and fission/fusion arrows","S"],
+ ["Q-value numericals for a given reaction from masses","S"],
+ ["Half-life graph reading; activity after time t numericals","S"],
+ ["α/β decay chain: net Z, A change after multiple decays","S"],
+ ["Nuclear density independence of A — one-line derivation","S"],
+ ["Assertion–reason drill: binding energy, radioactivity, fusion conditions","S"],
+ ["Case-based PYQ set: decay data / mass table","S"],
+ ["Reactor vs bomb: controlled vs uncontrolled chain reaction","S"]]}],
+[{name:"Formula & graph drill", items:[
+ ["Truth-table drill: NAND/NOR combinations of 2–3 gates","S"],
+ ["Waveform output sketching for AND/OR/NAND with given inputs","S"],
+ ["Rectifier output waveform drawing: half, full, with capacitor filter idea","S"],
+ ["Zener regulator numericals: series resistor current sharing","S"],
+ ["Diode I–V graph labelling: knee, breakdown, saturation current","S"],
+ ["Majority/minority carriers and doping level effects","S"],
+ ["Assertion–reason drill: depletion region, LED, logic gates","S"],
+ ["Case-based PYQ set: gate circuit / diode characteristic data","S"],
+ ["Symbols revision: diode, Zener, LED, photodiode, solar cell, gates","S"]]}]
+];
+EXTRA.forEach(function(groups, i){ CHAPTERS[i].groups = CHAPTERS[i].groups.concat(groups); });
+
+/* ---------- state ---------- */
+var checked = {};           // id -> true (auto-saved to localStorage; export/import to move devices)
+var STORAGE_KEY = "class-12-cbse-physics-syllabus-checklist:checkedIds:v1";
+
+function saveProgress(){
+  try{
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.keys(checked).sort()));
+  }catch(e){ /* storage unavailable (e.g. private mode) — ticks still work for this session */ }
+}
+function clearSavedProgress(){
+  try{ window.localStorage.removeItem(STORAGE_KEY); }catch(e){}
+}
+function restoreProgress(){
+  var ids;
+  try{ ids = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "[]"); }
+  catch(e){ return; }
+  if(!Array.isArray(ids)) return;
+  checked = {};
+  ids.forEach(function(id){ if(itemEls[id]) checked[id] = true; });
+  Object.keys(itemEls).forEach(function(id){
+    var on = !!checked[id];
+    itemEls[id].input.checked = on;
+    itemEls[id].li.classList.toggle("done", on);
+  });
+}
+var filter = "all";
+var query = "";
+var totalItems = 0, totalEssential = 0;
+var chapterEls = [], itemEls = {};   // id -> {li, input, chapterIndex, type}
+var $ = function(id){ return document.getElementById(id); };
+
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+function build(){
+  var main = $("chapters"), dock = $("dock");
+  CHAPTERS.forEach(function(ch, ci){
+    var chTotal = 0, chEss = 0;
+    ch.groups.forEach(function(g){ g.items.forEach(function(it){ chTotal++; if(it[1]==="E") chEss++; }); });
+    totalItems += chTotal; totalEssential += chEss;
+
+    var sec = document.createElement("section");
+    sec.className = "chapter";
+    sec.id = "chapter-" + (ci+1);
+    sec.style.setProperty("--hue", ch.hue);
+    sec.setAttribute("aria-label", "Chapter " + (ci+1) + ": " + ch.title);
+
+    var groupsHtml = "";
+    ch.groups.forEach(function(g, gi){
+      groupsHtml += '<div class="group" data-group="' + gi + '"><h3>' + esc(g.name) +
+        ' <span class="g-count" data-gcount></span></h3><ul class="items">';
+      g.items.forEach(function(it, ii){
+        var id = "c" + (ci+1) + "-g" + (gi+1) + "-i" + (ii+1);
+        groupsHtml += '<li class="item" data-id="' + id + '" data-type="' + it[1] + '">' +
+          '<label><input type="checkbox" id="' + id + '" aria-label="' + esc(it[0]) + '">' +
+          '<span class="txt">' + esc(it[0]) + '</span>' +
+          '<span class="tag ' + it[1].toLowerCase() + '">' + (it[1]==="E" ? "ESSENTIAL" : "SUPPLEMENTARY") + '</span>' +
+          '</label></li>';
+      });
+      groupsHtml += "</ul></div>";
+    });
+
+    sec.innerHTML =
+      '<div class="ch-head"><div class="ch-head-main">' +
+        '<div class="ch-num">' + String(ci+1).padStart(2,"0") + '</div>' +
+        '<div class="ch-titlebox"><h2>' + esc(ch.title) + '</h2><p class="ch-focus">' + esc(ch.focus) + '</p>' +
+        '<div class="ch-meta">' +
+          '<span class="pill">Suggested time <b>' + ch.time + '</b></span>' +
+          '<span class="pill">Board weightage <b>≈ ' + ch.marks + ' marks</b></span>' +
+          '<span class="pill"><b>' + chEss + '</b> essential · <b>' + (chTotal-chEss) + '</b> supplementary</span>' +
+          '<span class="pill count" data-chcount>0 / ' + chTotal + ' done · 0%</span>' +
+        '</div></div>' +
+        '<div class="ch-actions">' +
+          '<button type="button" class="mini-btn" data-act="toggle" aria-expanded="true">Collapse</button>' +
+          '<button type="button" class="mini-btn" data-act="all">Tick all</button>' +
+          '<button type="button" class="mini-btn" data-act="clear">Clear</button>' +
+        '</div>' +
+      '</div><div class="ch-bar"><div class="ch-bar-fill" data-chbar></div></div></div>' +
+      '<div class="ch-body">' + groupsHtml + '</div>';
+    main.appendChild(sec);
+    chapterEls.push({sec:sec, total:chTotal, essential:chEss, hours:ch.hours, title:ch.title});
+
+    var db = document.createElement("button");
+    db.type = "button";
+    db.innerHTML = (ci+1) + '<span class="dot"></span>';
+    db.title = "Chapter " + (ci+1) + ": " + ch.title;
+    db.setAttribute("aria-label", "Go to chapter " + (ci+1) + ": " + ch.title);
+    db.addEventListener("click", function(){
+      sec.classList.remove("collapsed");
+      syncToggleBtn(sec);
+      sec.scrollIntoView({behavior: reducedMotion() ? "auto" : "smooth", block:"start"});
+    });
+    dock.appendChild(db);
+    chapterEls[ci].dockBtn = db;
+
+    sec.querySelectorAll(".item").forEach(function(li){
+      var input = li.querySelector("input");
+      itemEls[li.dataset.id] = {li:li, input:input, chapter:ci, type:li.dataset.type,
+        text: li.querySelector(".txt").textContent.toLowerCase()};
+      input.addEventListener("change", function(){
+        if(input.checked) checked[li.dataset.id] = true; else delete checked[li.dataset.id];
+        li.classList.toggle("done", input.checked);
+        saveProgress();
+        update(); applyFilter();
+      });
+    });
+
+    sec.querySelector('[data-act="toggle"]').addEventListener("click", function(){
+      sec.classList.toggle("collapsed"); syncToggleBtn(sec);
+    });
+    sec.querySelector('[data-act="all"]').addEventListener("click", function(){ setChapter(ci, true); });
+    sec.querySelector('[data-act="clear"]').addEventListener("click", function(){ setChapter(ci, false); });
+
+    sec.addEventListener("pointermove", function(e){
+      var r = sec.getBoundingClientRect();
+      sec.style.setProperty("--mx", ((e.clientX-r.left)/r.width*100) + "%");
+      sec.style.setProperty("--my", ((e.clientY-r.top)/r.height*100) + "%");
+    });
+  });
+}
+
+function syncToggleBtn(sec){
+  var btn = sec.querySelector('[data-act="toggle"]');
+  var collapsed = sec.classList.contains("collapsed");
+  btn.textContent = collapsed ? "Expand" : "Collapse";
+  btn.setAttribute("aria-expanded", String(!collapsed));
+}
+
+function setChapter(ci, value){
+  Object.keys(itemEls).forEach(function(id){
+    var rec = itemEls[id];
+    if(rec.chapter !== ci) return;
+    rec.input.checked = value;
+    rec.li.classList.toggle("done", value);
+    if(value) checked[id] = true; else delete checked[id];
+  });
+  saveProgress();
+  update(); applyFilter();
+  toast(value ? "Chapter " + (ci+1) + " fully ticked." : "Chapter " + (ci+1) + " cleared.");
+}
+
+function counts(){
+  var done = 0, essDone = 0, chaptersDone = 0, hoursLeft = 0;
+  var perChapter = chapterEls.map(function(){ return 0; });
+  Object.keys(checked).forEach(function(id){
+    var rec = itemEls[id]; if(!rec) return;
+    done++; perChapter[rec.chapter]++;
+    if(rec.type === "E") essDone++;
+  });
+  chapterEls.forEach(function(ch, ci){
+    if(perChapter[ci] === ch.total) chaptersDone++;
+    hoursLeft += ch.hours * (1 - perChapter[ci]/ch.total);
+  });
+  return {done:done, essDone:essDone, chaptersDone:chaptersDone, hoursLeft:hoursLeft, perChapter:perChapter};
+}
+
+var RING_C = 2 * Math.PI * 62;
+function update(){
+  var c = counts();
+  var pct = totalItems ? Math.round(c.done/totalItems*100) : 0;
+  $("overallPct").textContent = pct + "%";
+  $("statDone").textContent = c.done + " / " + totalItems;
+  $("statEssential").textContent = c.essDone + " / " + totalEssential;
+  $("statChapters").textContent = c.chaptersDone + " / 14";
+  $("statTime").textContent = c.hoursLeft < 0.5 ? "0 hrs" : "≈ " + Math.round(c.hoursLeft) + " hrs";
+  $("barFill").style.width = pct + "%";
+  $("barTrack").setAttribute("aria-valuenow", pct);
+  var ring = $("ringFg");
+  ring.style.strokeDasharray = RING_C;
+  ring.style.strokeDashoffset = RING_C * (1 - (totalItems ? c.done/totalItems : 0));
+
+  var msg;
+  if(c.done === 0) msg = "<strong>Start with Chapter 1.</strong> One honest tick at a time.";
+  else if(pct < 25) msg = "<strong>Momentum building.</strong> Keep the essential topics first in every chapter.";
+  else if(pct < 50) msg = "<strong>Quarter-plus done.</strong> Mix in previous-year questions as you finish each chapter.";
+  else if(pct < 75) msg = "<strong>Past halfway.</strong> Start timed revision of the early chapters alongside new ones.";
+  else if(pct < 100) msg = "<strong>Final stretch.</strong> Supplementary topics and full-paper mocks now.";
+  else msg = "<strong>Syllabus complete.</strong> Now it is only revision, PYQs and mock papers. Go get those marks.";
+  $("barMsg").innerHTML = msg;
+
+  chapterEls.forEach(function(ch, ci){
+    var d = c.perChapter[ci], p = Math.round(d/ch.total*100);
+    ch.sec.querySelector("[data-chcount]").textContent = d + " / " + ch.total + " done · " + p + "%";
+    ch.sec.querySelector("[data-chbar]").style.width = p + "%";
+    ch.sec.classList.toggle("done", d === ch.total);
+    ch.dockBtn.classList.toggle("complete", d === ch.total);
+    ch.dockBtn.classList.toggle("partial", d > 0 && d < ch.total);
+    ch.sec.querySelectorAll(".group").forEach(function(g){
+      var items = g.querySelectorAll(".item"), gd = 0;
+      items.forEach(function(li){ if(checked[li.dataset.id]) gd++; });
+      g.querySelector("[data-gcount]").textContent = gd + "/" + items.length;
+    });
+  });
+}
+
+function applyFilter(){
+  var anyVisible = false;
+  chapterEls.forEach(function(ch){
+    var chVisible = false;
+    ch.sec.querySelectorAll(".group").forEach(function(g){
+      var gVisible = false;
+      g.querySelectorAll(".item").forEach(function(li){
+        var rec = itemEls[li.dataset.id];
+        var isDone = !!checked[li.dataset.id];
+        var show = true;
+        if(filter === "E" || filter === "S") show = rec.type === filter;
+        else if(filter === "remaining") show = !isDone;
+        else if(filter === "done") show = isDone;
+        if(show && query) show = rec.text.indexOf(query) !== -1;
+        li.style.display = show ? "" : "none";
+        if(show) gVisible = true;
+      });
+      g.style.display = gVisible ? "" : "none";
+      if(gVisible) chVisible = true;
+    });
+    ch.sec.style.display = chVisible ? "" : "none";
+    if(chVisible) anyVisible = true;
+  });
+  $("emptyState").classList.toggle("show", !anyVisible);
+}
+
+/* ---------- toast ---------- */
+var toastTimer = null;
+function toast(text){
+  var t = $("toast"); t.textContent = text; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+}
+
+function reducedMotion(){
+  return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+/* ---------- controls ---------- */
+function wireControls(){
+  $("filterSeg").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-filter]"); if(!btn) return;
+    filter = btn.dataset.filter;
+    this.querySelectorAll("button").forEach(function(b){
+      b.setAttribute("aria-pressed", String(b === btn));
+    });
+    applyFilter();
+  });
+  $("searchInput").addEventListener("input", function(){
+    query = this.value.trim().toLowerCase(); applyFilter();
+  });
+  $("expandBtn").addEventListener("click", function(){
+    chapterEls.forEach(function(ch){ ch.sec.classList.remove("collapsed"); syncToggleBtn(ch.sec); });
+  });
+  $("collapseBtn").addEventListener("click", function(){
+    chapterEls.forEach(function(ch){ ch.sec.classList.add("collapsed"); syncToggleBtn(ch.sec); });
+    window.scrollTo({top:0, behavior: reducedMotion() ? "auto" : "smooth"});
+  });
+
+  var modal = $("resetModal");
+  $("resetBtn").addEventListener("click", function(){
+    var c = counts();
+    $("resetText").textContent = c.done === 0
+      ? "There are no ticks to clear yet — your checklist is already at zero."
+      : "All " + c.done + " ticked subtopics across the 14 chapters will be cleared, including the progress saved in this browser. Export your progress first if you want a backup.";
+    modal.classList.add("show");
+    $("resetCancel").focus();
+  });
+  $("resetCancel").addEventListener("click", function(){ modal.classList.remove("show"); });
+  modal.addEventListener("click", function(e){ if(e.target === modal) modal.classList.remove("show"); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape") modal.classList.remove("show");
+  });
+  $("resetConfirm").addEventListener("click", function(){
+    checked = {};
+    clearSavedProgress();
+    Object.keys(itemEls).forEach(function(id){
+      itemEls[id].input.checked = false;
+      itemEls[id].li.classList.remove("done");
+    });
+    modal.classList.remove("show");
+    update(); applyFilter();
+    toast("Progress reset. Fresh start — Chapter 1 awaits.");
+  });
+
+  $("exportBtn").addEventListener("click", function(){
+    var c = counts();
+    var payload = {
+      app: "Class 12 CBSE Physics Syllabus Checklist",
+      exportedAt: new Date().toISOString(),
+      completed: c.done, total: totalItems,
+      percent: totalItems ? Math.round(c.done/totalItems*100) : 0,
+      checkedIds: Object.keys(checked).sort()
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "physics-syllabus-progress.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    toast("Progress exported — " + c.done + " of " + totalItems + " subtopics saved to file.");
+  });
+
+  $("importBtn").addEventListener("click", function(){ $("importFile").click(); });
+  $("importFile").addEventListener("change", function(){
+    var file = this.files && this.files[0];
+    this.value = "";
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try{
+        var data = JSON.parse(reader.result);
+        var ids = Array.isArray(data) ? data : data.checkedIds;
+        if(!Array.isArray(ids)) throw new Error("bad file");
+        checked = {};
+        var applied = 0;
+        ids.forEach(function(id){ if(itemEls[id]){ checked[id] = true; applied++; } });
+        Object.keys(itemEls).forEach(function(id){
+          var on = !!checked[id];
+          itemEls[id].input.checked = on;
+          itemEls[id].li.classList.toggle("done", on);
+        });
+        saveProgress();
+        update(); applyFilter();
+        toast("Progress imported — " + applied + " subtopics ticked.");
+      }catch(err){
+        toast("That file could not be read. Import a progress file exported from this checklist.");
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  $("copyBtn").addEventListener("click", function(){
+    var c = counts();
+    var pct = totalItems ? Math.round(c.done/totalItems*100) : 0;
+    var lines = ["Class 12 CBSE Physics — syllabus progress: " + pct + "% (" + c.done + "/" + totalItems + " subtopics, " +
+      c.essDone + "/" + totalEssential + " essential)"];
+    chapterEls.forEach(function(ch, ci){
+      lines.push((ci+1) + ". " + ch.title + " — " + c.perChapter[ci] + "/" + ch.total +
+        " (" + Math.round(c.perChapter[ci]/ch.total*100) + "%)");
+    });
+    var text = lines.join("\n");
+    function done(){ toast("Summary copied to clipboard."); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  });
+
+  var dash = $("dash");
+  dash.addEventListener("pointermove", function(e){
+    var r = dash.getBoundingClientRect();
+    dash.style.setProperty("--mx", ((e.clientX-r.left)/r.width*100) + "%");
+    dash.style.setProperty("--my", ((e.clientY-r.top)/r.height*100) + "%");
+  });
+}
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  ta.remove();
+}
+
+/* ---------- reveal + dock active state ---------- */
+function wireObservers(){
+  if(!("IntersectionObserver" in window) || reducedMotion()){
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, {threshold: 0.04});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  }
+  if("IntersectionObserver" in window){
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          chapterEls.forEach(function(ch){
+            ch.dockBtn.classList.toggle("active", ch.sec === en.target);
+          });
+        }
+      });
+    }, {rootMargin: "-30% 0px -55% 0px"});
+    chapterEls.forEach(function(ch){ io2.observe(ch.sec); });
+  }
+}
+
+/* ---------- particle field (vgpu-style backdrop) ---------- */
+function particles(){
+  var canvas = $("particles"), ctx = canvas.getContext("2d");
+  if(!ctx) return;
+  var W, H, pts = [], raf = null;
+  var COLORS = ["46,230,184","25,184,214","155,123,255","255,201,77"];
+  function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    var n = Math.min(110, Math.floor(W * H / 16000));
+    pts = [];
+    for(var i=0;i<n;i++){
+      pts.push({x:Math.random()*W, y:Math.random()*H,
+        vx:(Math.random()-.5)*.32, vy:(Math.random()-.5)*.32,
+        r:Math.random()*1.7+.5, c:COLORS[i%COLORS.length], a:Math.random()*.55+.2});
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++){
+      var p = pts[i];
+      p.x += p.vx; p.y += p.vy;
+      if(p.x<0) p.x=W; if(p.x>W) p.x=0; if(p.y<0) p.y=H; if(p.y>H) p.y=0;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = "rgba(" + p.c + "," + p.a + ")"; ctx.fill();
+    }
+    for(var a=0;a<pts.length;a++) for(var b=a+1;b<pts.length;b++){
+      var dx=pts[a].x-pts[b].x, dy=pts[a].y-pts[b].y, d=dx*dx+dy*dy;
+      if(d<12100){
+        ctx.beginPath(); ctx.moveTo(pts[a].x,pts[a].y); ctx.lineTo(pts[b].x,pts[b].y);
+        ctx.strokeStyle = "rgba(46,230,184," + (0.10*(1-d/12100)) + ")";
+        ctx.lineWidth = 1; ctx.stroke();
+      }
+    }
+    raf = requestAnimationFrame(draw);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  if(reducedMotion()){ draw(); cancelAnimationFrame(raf); return; }
+  draw();
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden){ cancelAnimationFrame(raf); raf=null; }
+    else if(!raf){ draw(); }
+  });
+}
+
+build();
+restoreProgress();
+wireControls();
+update();
+applyFilter();
+wireObservers();
+particles();
+</script>
+</body>
+</html>
